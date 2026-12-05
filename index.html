@@ -53,7 +53,7 @@ svg.map .frame{fill:none;stroke:var(--red);stroke-width:1;stroke-dasharray:3 2}
 .chead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 20px}
 .card select{font:600 16px Archivo,sans-serif;min-height:44px;padding:6px 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:6px;max-width:100%}
 .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 18px;margin:14px 0 6px}
-.big div{border-top:2px solid var(--ink);padding-top:6px}.big strong{display:block;font-size:clamp(24px,2.6vw,30px);font-weight:800;line-height:1.1;white-space:nowrap}.big span{font-size:14px;color:var(--mut)}
+.big div{border-top:2px solid var(--ink);padding-top:6px}.big strong{display:block;font-size:clamp(24px,2.6vw,30px);font-weight:800;line-height:1.1;white-space:nowrap}.big div{display:flex;flex-direction:column}.big span{flex:1;font-size:14px;font-weight:700;color:var(--red);margin-bottom:4px}.big small{font-size:14px;color:var(--mut);min-height:1.4em;margin-top:2px}
 .big div.hi{border-top-color:var(--red)}
 details.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .card h3{font-size:24px;font-weight:800;line-height:1.1;margin:0}.card .sub{color:var(--mut);font-size:14px;margin:4px 0 12px}
@@ -203,7 +203,7 @@ function card(){
  const big=[['short','Base-grant shortfall',1],['base','Base operating grant actually paid'],['full','Base grant under the full formula'],['eqs','Equalization shortfall'],['tuition','In-district tuition per credit hour (FY2026)',1]];
  document.getElementById('card').innerHTML=`<div class="chead"><div><h3>${esc(d.name)}</h3><p class="sub" style="margin-bottom:0">District ${d.id} · ${esc(d.region)} · FY2027 grants${d.id===508?' · CCCTU home district':''}</p></div>
  <label><span class="cap" style="display:block;margin:0 0 2px;font-weight:600;color:var(--ink)">Look up your district</span><select id="pick">${[...DATA].sort((a,c)=>a.name.localeCompare(c.name)).map(x=>`<option value="${x.id}"${x.id===sel?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label></div>
- <div class="big">${big.map(([k,l,r])=>`<div class="${k===metric?'hi':''}"><strong>${(M[k]?M[k].f:mil)(d[k])}</strong><span>${l}${k==='eqs'?EQN(d):''}${r&&!(k==='eqs'&&!d.eqs)?`<br>Rank ${rk(k)} of 39`:''}</span></div>`).join('')}</div>
+ <div class="big">${big.map(([k,l,r])=>`<div class="${k===metric?'hi':''}"><span>${l}${k==='eqs'?EQN(d):''}</span><strong>${(M[k]?M[k].f:mil)(d[k])}</strong><small>${r&&!(k==='eqs'&&!d.eqs)?`Rank ${rk(k)} of 39`:''}</small></div>`).join('')}</div>
  <details class="more"><summary>All figures for this district</summary><dl>${rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></details>
 `;
 }
